@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FluxCoin Miner</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial;text-align:center;padding:20px}
+header{display:flex;justify-content:space-between;color:#f5c58f}
+.balance{font-size:40px;font-weight:bold;margin-top:45px}
+.coin{width:220px;height:220px;border-radius:50%;margin:55px auto;background:radial-gradient(#74502e,#17100b);border:9px solid #e9bd85;display:grid;place-items:center;font-size:90px;box-shadow:0 0 25px #a77b48;cursor:pointer}
+.panel{background:#191714;border:1px solid #70573b;border-radius:20px;padding:20px;margin-top:25px}
+.gold{color:#f5c58f}
+nav{display:flex;justify-content:space-around;margin-top:35px;color:#f5c58f}
+nav span{cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+<h2>🪙 FluxCoin</h2>
+<span>FLUX MINER</span>
+</header>
+
+<div class="balance" id="balance">0 FLUX</div>
+<p class="gold">YOUR MINING BALANCE</p>
+
+<div class="coin" onclick="mine()">✦</div>
+<p id="status" class="gold">TAP TO MINE</p>
+
+<div class="panel">
+<h3>🏁 Daily Mining</h3>
+<h2 id="taps">0 / 100</h2>
+<p class="gold">Daily Tap Limit</p>
+</div>
+
+<div class="panel">
+<h3>💰 FLUXCOIN WALLET</h3>
+<p id="wallet">Total Balance: 0 FLUX</p>
+</div>
+
+<nav>
+<span onclick="show('Home')">⌂<br>Home</span>
+<span onclick="show('Tasks')">▤<br>Tasks</span>
+<span onclick="show('Refer')">♧<br>Refer</span>
+<span onclick="show('Wallet')">▣<br>Wallet</span>
+</nav>
+
+<script>
+const tg=window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+let balance=0;
+let taps=0;
+
+function update(){
+document.getElementById('balance').textContent=balance+' FLUX';
+document.getElementById('wallet').textContent='Total Balance: '+balance+' FLUX';
+document.getElementById('taps').textContent=taps+' / 100';
+}
+
+function mine(){
+if(taps>=100){
+document.getElementById('status').textContent='Daily limit reached';
+return;
+}
+balance++;
+taps++;
+update();
+}
+
+function show(page){
+alert(page+' section coming soon!');
+}
+update();
+</script>
+</body>
+</html>
