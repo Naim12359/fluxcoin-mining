@@ -1,1 +1,287 @@
-e
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InvestPro</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#10130f;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ padding:15px;
+}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:20px;
+}
+.logo{font-size:25px;font-weight:bold;color:#e8bd55}
+.profile{
+ background:#282c22;
+ padding:12px;
+ border-radius:12px;
+}
+.balance{
+ background:linear-gradient(135deg,#56421c,#18271d);
+ border:1px solid #b99443;
+ padding:22px;
+ border-radius:18px;
+ margin-bottom:18px;
+}
+.balance small{color:#ddd}
+.amount{font-size:28px;font-weight:bold;margin-top:10px}
+.nav{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:7px;
+ margin-bottom:18px;
+}
+button{
+ border:1px solid #a88b4a;
+ background:#28291f;
+ color:white;
+ padding:13px 5px;
+ border-radius:10px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:active{opacity:.7}
+.income{
+ background:#292d22;
+ border-radius:15px;
+ padding:17px;
+ text-align:center;
+ margin-bottom:20px;
+ color:#eac75f;
+ font-weight:bold;
+}
+.section-title{
+ color:#e8bd55;
+ font-size:19px;
+ margin:20px 0 12px;
+}
+.card{
+ background:#252920;
+ border:1px solid #5d573b;
+ border-radius:15px;
+ padding:17px;
+ margin-bottom:12px;
+}
+.card h3{color:#e8bd55;margin-top:0}
+.card p{color:#ccc;font-size:14px}
+.gold{color:#e8bd55}
+.full{width:100%;margin-top:10px}
+.page{display:none}
+.page.active{display:block}
+input{
+ width:100%;
+ padding:13px;
+ border-radius:9px;
+ border:1px solid #a88b4a;
+ background:#171a15;
+ color:white;
+ margin:8px 0;
+}
+footer{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:5px;
+ margin-top:25px;
+}
+footer button{font-size:11px}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">✦ InvestPro</div>
+ <div class="profile" id="profile">👤 User</div>
+</header>
+
+<div class="balance">
+ <small>MY TOTAL BALANCE</small>
+ <div class="amount">৳ <span id="balance">0.00</span></div>
+ <small>Demo account balance</small>
+</div>
+
+<div class="nav">
+ <button onclick="showPage('home')">Home</button>
+ <button onclick="showPage('deposit')">Deposit</button>
+ <button onclick="showPage('withdraw')">Withdraw</button>
+ <button onclick="showPage('partners')">Partners</button>
+</div>
+
+<div class="income">
+ DAILY INCOME<br>
+ <span class="gold">Demo: Not active</span>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page active">
+
+ <div class="section-title">✦ Dashboard</div>
+
+ <div class="card">
+  <h3>Welcome to InvestPro</h3>
+  <p>Manage your demo account and explore available features.</p>
+ </div>
+
+ <div class="section-title">Investment Plans</div>
+
+ <div class="card">
+  <h3>Starter Plan</h3>
+  <p>Plan information and terms</p>
+  <button class="full" onclick="alert('Demo only. Real investment is not enabled.')">
+   View Plan
+  </button>
+ </div>
+
+ <div class="card">
+  <h3>Premium Plan</h3>
+  <p>Plan information and terms</p>
+  <button class="full" onclick="alert('Demo only. Real investment is not enabled.')">
+   View Plan
+  </button>
+ </div>
+
+ <div class="card">
+  <h3>Transaction History</h3>
+  <p id="history">No transactions yet.</p>
+ </div>
+
+</div>
+
+<!-- DEPOSIT -->
+<div id="deposit" class="page">
+ <div class="section-title">Deposit</div>
+ <div class="card">
+  <h3>Demo Deposit</h3>
+  <p>Real money deposits are not enabled.</p>
+  <input type="number" placeholder="Enter demo amount" id="depositAmount">
+  <button class="full" onclick="demoMessage()">Continue</button>
+ </div>
+</div>
+
+<!-- WITHDRAW -->
+<div id="withdraw" class="page">
+ <div class="section-title">Withdraw</div>
+ <div class="card">
+  <h3>Demo Withdraw</h3>
+  <p>Real money withdrawals are not enabled.</p>
+  <input type="number" placeholder="Enter demo amount">
+  <button class="full" onclick="demoMessage()">Continue</button>
+ </div>
+</div>
+
+<!-- PARTNERS -->
+<div id="partners" class="page">
+ <div class="section-title">♛ Partners & Referral</div>
+
+ <div class="card">
+  <h3>My Referral Code</h3>
+  <input id="refCode" readonly value="INVESTPRO-DEMO">
+  <button class="full" onclick="copyReferral()">Copy Referral Code</button>
+ </div>
+
+ <div class="card">
+  <h3>My Referral Link</h3>
+  <input id="refLink" readonly>
+  <button class="full" onclick="copyLink()">Copy Referral Link</button>
+ </div>
+
+ <div class="card">
+  <h3>Referral Statistics</h3>
+  <p>Total Referrals: <span class="gold">0</span></p>
+  <p>Active Partners: <span class="gold">0</span></p>
+  <p>Demo Bonus: <span class="gold">0</span></p>
+ </div>
+
+ <div class="card">
+  <h3>Referral History</h3>
+  <p>No referral records yet.</p>
+ </div>
+</div>
+
+<!-- PROFILE -->
+<div id="profilePage" class="page">
+ <div class="section-title">My Profile</div>
+ <div class="card">
+  <h3 id="userName">User Account</h3>
+  <p id="userId">Telegram ID: Demo</p>
+  <p>Account status: Demo</p>
+ </div>
+</div>
+
+<!-- ADMIN -->
+<div id="admin" class="page">
+ <div class="section-title">Admin Dashboard</div>
+ <div class="card">
+  <h3>Administration</h3>
+  <p>Admin management interface is not connected yet.</p>
+ </div>
+</div>
+
+<footer>
+ <button onclick="showPage('home')">🏠 Home</button>
+ <button onclick="showPage('partners')">👥 Partners</button>
+ <button onclick="showPage('profilePage')">👤 Profile</button>
+ <button onclick="showPage('admin')">⚙ Admin</button>
+</footer>
+
+<script>
+const tg = window.Telegram?.WebApp;
+if(tg){
+ tg.ready();
+ tg.expand();
+
+ const user=tg.initDataUnsafe?.user;
+ if(user){
+  document.getElementById('profile').textContent =
+   user.first_name || 'User';
+  document.getElementById('userName').textContent =
+   user.first_name || 'User';
+  document.getElementById('userId').textContent =
+   'Telegram ID: '+user.id;
+  document.getElementById('refCode').value =
+   'IP-'+user.id;
+ }
+}
+
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function demoMessage(){
+ alert('This is a demo. Real money transactions are disabled.');
+}
+
+function copyReferral(){
+ const el=document.getElementById('refCode');
+ navigator.clipboard.writeText(el.value)
+ .then(()=>alert('Referral code copied!'))
+ .catch(()=>alert('Copy not available.'));
+}
+
+function copyLink(){
+ const userId=tg?.initDataUnsafe?.user?.id || 'DEMO';
+ const link='https://t.me/YOUR_BOT_USERNAME?start='+userId;
+ navigator.clipboard.writeText(link)
+ .then(()=>alert('Referral link copied!'))
+ .catch(()=>alert('Copy not available.'));
+}
+</script>
+
+</body>
+</html>
